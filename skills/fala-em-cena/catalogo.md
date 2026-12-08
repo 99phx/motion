@@ -483,14 +483,14 @@ Como ler:
 **112. `trilha-passos`** — sobre o orador, no terço de baixo: a trilha dos passos do vídeo, cada nó com o objeto que já apareceu antes (o logo da ferramenta, o quadro da cena, a prévia aprovada) e o último maior, com anel e bandeirinha.
 - USE QUANDO a fala diz que um passo é o último, ou recapitula a ordem: "o passo pra puxar pro After Effects vai ser o último".
 - NÃO use com mais de 5 passos nem quando a fala lista passos que ainda não apareceram (é recapitulação).
-- Movimento: o último nó entra sozinho na palavra dele; a linha cresce da esquerda (curva em S) e cada nó entra quando ela chega (~0,15 s entre eles); os anteriores baixam para 70 % quando a linha chega no último.
+- Movimento: o último nó entra sozinho na palavra dele; a linha cresce da esquerda, começando devagar e pousando macia no último, e cada nó entra quando ela chega (~0,15 s entre eles); os anteriores baixam para 70 % quando a linha chega no último.
 
 **113. `gera-imagens`** — atrás do orador: o logo da ferramenta de um lado e, do outro, uma grade 2x2 de imagens que nascem do ruído (grão que ferve, desfoque que limpa), ligadas por um fluxo de partículas que passa atrás da cabeça.
 - USE QUANDO a fala diz que uma ferramenta gera imagens ou assets: "eu recomendo usar o Claude pra gerar esses assets", "gerei essas imagens no X".
 - NÃO use sem o nome da ferramenta dito (aí só a grade, sem logo) nem para mostrar imagens prontas que existem de verdade (aí entram as imagens).
 - Movimento: logo sobe em fade na palavra; pulsa uma vez quando a geração começa; cada imagem sai do ruído em 0,5 s, com ~0,15 s entre elas; tudo respira parado e sai em 0,45 s.
 
-**114. `app-para-app`** — duas janelas de app. No modo fluxo, a imagem nasce no chat da primeira e viaja sozinha, em arco, até virar camada na linha do tempo da segunda. No modo cabo, um cabo liga os dois apps por trás do orador e os pacotes de prompt correm sozinhos; as teclas ⌘C e ⌘V aparecem e são riscadas.
+**114. `app-para-app`** — duas janelas de app. No modo fluxo, a imagem nasce no chat da primeira e viaja sozinha, em arco, até virar camada na linha do tempo da segunda. No modo integração, um cabo liga os dois apps por trás do orador e os pacotes de prompt correm sozinhos; as teclas ⌘C e ⌘V aparecem e são riscadas.
 - USE QUANDO a fala diz que algo passa de um app para o outro sem trabalho manual: "gerar as imagens dentro do Claude e puxar automaticamente pro After Effects", "o MCP é fundamental pra não ficar copiando o prompt e colando".
 - NÃO use o logo de um app que a fala não citou: a janela fica sem marca (ícone e linha cinza no título).
 - Movimento: janelas sobem em fade; a viagem dura ~0,95 s com borrão de movimento e pousa sem quicar; o cabo se desenha em 0,6 s e o plugue encaixa com um anel curto; um pacote a cada ~0,55 s.
