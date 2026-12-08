@@ -40,10 +40,16 @@ claude plugin marketplace add 99phx/motion
 claude plugin install motion@motion
 ```
 
+Ou peça direto no Claude Code: "instala o plugin motion do GitHub 99phx/motion". Ele roda os dois comandos sozinho.
+
+Para atualizar quando sair versão nova: "atualiza o plugin motion" (ou `claude plugin marketplace update motion` e
+`claude plugin update motion@motion`).
+
 Sem o sistema de plugins: copie a pasta `skills/motion` para `~/.claude/skills/` e o arquivo
 `agents/revisor-de-motion.md` para `~/.claude/agents/`.
 
-O estúdio em código é opcional. Ele precisa de Node 18+ e do `ffmpeg`; veja `skills/motion/estudio/LEIA-ME.md`.
+O estúdio em código é opcional. Ele precisa de Node 18+ e do `ffmpeg`; na primeira vez que você pedir um render, o
+Claude prepara tudo sozinho (veja `skills/motion/estudio/LEIA-ME.md`).
 
 ## Usar
 

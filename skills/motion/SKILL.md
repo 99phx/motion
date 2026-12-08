@@ -18,6 +18,10 @@ Arquivos (leia antes de planejar):
 - `visual.md`: paleta, fontes, formas e layout.
 - `estudio/LEIA-ME.md`: o estúdio em código, para renderizar gráficos com fundo transparente.
 
+**Faça você mesmo, sem pedir clique.** Rode os comandos (transcrição, instalação, render, conferência) você mesmo e
+avise só o resultado, em uma linha. Não peça para a pessoa copiar comando, rodar no terminal ou clicar em botão. Se um
+comando já foi feito ("already installed", "not found" ao remover algo que já saiu), siga em frente: não é erro.
+
 ## Passo a passo
 
 1. **O que pedir** (uma vez, curto):
@@ -81,6 +85,10 @@ Arquivos (leia antes de planejar):
      Cada gráfico numa trilha; o recorte do orador numa trilha própria quando a peça vai atrás dele.
    - **Em código** (`estudio/`): uma cena por arquivo, com prévia no navegador quadro a quadro e render em `.mov` com
      fundo transparente para pôr por cima do vídeo. A onda de uma voz sai do áudio de verdade com `node envelope.js`.
+     Na primeira vez, prepare o estúdio sozinho:
+     - confira `node -v` (18 ou mais) e `ffmpeg -version`; no Mac, se faltar, `brew install node ffmpeg`;
+     - dentro da pasta `estudio/` desta skill, rode `npm install` e `npx playwright install chromium`;
+     - se a pasta da skill não puder ser escrita, copie `estudio/` para a pasta do vídeo e trabalhe lá.
 
 10. **Revisão com o vídeo:**
     - tiras de quadros em volta de cada palavra-chave;

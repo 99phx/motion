@@ -4,7 +4,8 @@ Para quando o gráfico vai ser feito em código (pelo Claude), em vez de no Afte
 arquivo; a prévia roda no navegador quadro a quadro e o render sai em `.mov` com fundo transparente, pronto para pôr por
 cima do vídeo no editor, numa trilha própria.
 
-Requisitos: Node 18 ou mais novo e o `ffmpeg` no PATH. Na primeira vez, dentro desta pasta:
+Requisitos: Node 18 ou mais novo e o `ffmpeg` no PATH. Na primeira vez, dentro desta pasta (o Claude faz isso sozinho
+quando alguém pede o primeiro render):
 
 ```bash
 npm install
