@@ -1,9 +1,9 @@
 {
-  "name": "fala-em-cena",
+  "name": "motion",
   "version": "1.0.0",
   "description": "Transforma a fala de um vídeo em motion graphics que mostram a coisa acontecendo: escada da ideia, catálogo de 115 tipos de cena, tempo na palavra, acabamento suave, revisor e um estúdio em código para renderizar gráficos com fundo transparente.",
   "author": { "name": "99phx" },
-  "homepage": "https://github.com/99phx/fala-em-cena",
-  "repository": "https://github.com/99phx/fala-em-cena",
+  "homepage": "https://github.com/99phx/motion",
+  "repository": "https://github.com/99phx/motion",
   "keywords": ["motion-graphics", "talking-head", "edicao-de-video", "youtube", "claude-code-skill"]
 }

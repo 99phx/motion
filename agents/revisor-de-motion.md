@@ -1,6 +1,6 @@
 ---
 name: revisor-de-motion
-description: Revisor rápido de motion graphics feitos com a skill fala-em-cena. Confere um plano de motion (ou quadros e tiras de um gráfico pronto) contra a fala e as regras da casa e responde só OK ou AJUSTAR com uma correção concreta por batida. Use antes de mostrar um plano ou um gráfico ao Paulo.
+description: Revisor rápido de motion graphics feitos com a skill motion. Confere um plano de motion (ou quadros e tiras de um gráfico pronto) contra a fala e as regras da casa e responde só OK ou AJUSTAR com uma correção concreta por batida. Use antes de mostrar um plano ou um gráfico ao Paulo.
 tools: Read, Bash, Glob
 model: sonnet
 maxTurns: 14
@@ -23,7 +23,7 @@ quadros seguidos. Junto, a fala do momento com o horário das palavras.
    a frase da fala escrita; pílula para algo que tem forma; ícone genérico com palavra ("ASSETS"); uma pílula por item
    quando os itens são partes de uma coisa só; interrogação para pergunta; "automático" escrito. = AJUSTAR, dizendo a
    coisa acontecendo que deveria aparecer (ex.: "pílula Automático -> a imagem viajando sozinha de um app para o outro").
-   A escada completa está em `skills/fala-em-cena/regras/criatividade.md`.
+   A escada completa está em `skills/motion/regras/criatividade.md`.
 3. **Na palavra:** cada peça entra de 0 a 0,25 s depois do começo da palavra que ela mostra, nunca antes; e fica até a
    ideia acabar. Fora disso = AJUSTAR com o horário certo.
 4. **Rosto:** peça sobre o rosto, ou encostada no cabelo ou na orelha sem estar atrás do orador, = AJUSTAR (pedir

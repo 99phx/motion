@@ -1,4 +1,4 @@
-# Fala em Cena
+# Motion
 
 Skill do [Claude Code](https://claude.com/claude-code) que transforma a fala de um vídeo em motion graphics que
 **mostram a coisa**, e de preferência a coisa acontecendo, em vez de pílulas com palavras.
@@ -36,19 +36,19 @@ Um exemplo da escada, na fala "usa o Claude para gerar os assets":
 ## Instalar
 
 ```bash
-claude plugin marketplace add 99phx/fala-em-cena
-claude plugin install fala-em-cena@fala-em-cena
+claude plugin marketplace add 99phx/motion
+claude plugin install motion@motion
 ```
 
-Sem o sistema de plugins: copie a pasta `skills/fala-em-cena` para `~/.claude/skills/` e o arquivo
+Sem o sistema de plugins: copie a pasta `skills/motion` para `~/.claude/skills/` e o arquivo
 `agents/revisor-de-motion.md` para `~/.claude/agents/`.
 
-O estúdio em código é opcional. Ele precisa de Node 18+ e do `ffmpeg`; veja `skills/fala-em-cena/estudio/LEIA-ME.md`.
+O estúdio em código é opcional. Ele precisa de Node 18+ e do `ffmpeg`; veja `skills/motion/estudio/LEIA-ME.md`.
 
 ## Usar
 
 No Claude Code, na pasta do vídeo:
-- "planeja os motions desse vídeo com a fala-em-cena" (mande o vídeo ou a transcrição com horários);
+- "planeja os motions desse vídeo com a skill motion" (mande o vídeo ou a transcrição com horários);
 - "essa batida tá simplista, sobe na escada";
 - "renderiza a batida 3 com fundo transparente".
 
@@ -56,11 +56,11 @@ No Claude Code, na pasta do vídeo:
 
 | Caminho | O que é |
 |---|---|
-| `skills/fala-em-cena/SKILL.md` | o passo a passo |
-| `skills/fala-em-cena/regras/criatividade.md` | a escada da ideia, os verbos da criatividade, os conceitos simplistas e o que pôr no lugar |
-| `skills/fala-em-cena/regras/escolha.md` | da fala à cena: tabela, desempate, sincronia medida, de onde sai o texto da tela |
-| `skills/fala-em-cena/regras/acabamento.md` | fade de conjunto, receita de movimento, tempo na palavra, zona do rosto, nada com cara de IA, tudo editável |
-| `skills/fala-em-cena/catalogo.md` | os 115 tipos de cena |
-| `skills/fala-em-cena/visual.md` | paleta, fontes, formas e layout |
-| `skills/fala-em-cena/estudio/` | estúdio de motion em código: prévia no navegador e render com transparência |
+| `skills/motion/SKILL.md` | o passo a passo |
+| `skills/motion/regras/criatividade.md` | a escada da ideia, os verbos da criatividade, os conceitos simplistas e o que pôr no lugar |
+| `skills/motion/regras/escolha.md` | da fala à cena: tabela, desempate, sincronia medida, de onde sai o texto da tela |
+| `skills/motion/regras/acabamento.md` | fade de conjunto, receita de movimento, tempo na palavra, zona do rosto, nada com cara de IA, tudo editável |
+| `skills/motion/catalogo.md` | os 115 tipos de cena |
+| `skills/motion/visual.md` | paleta, fontes, formas e layout |
+| `skills/motion/estudio/` | estúdio de motion em código: prévia no navegador e render com transparência |
 | `agents/revisor-de-motion.md` | revisor rápido: OK ou AJUSTAR, com uma correção concreta |

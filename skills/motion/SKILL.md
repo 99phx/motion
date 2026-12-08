@@ -1,9 +1,9 @@
 ---
-name: fala-em-cena
+name: motion
 description: Planeja e cria motion graphics para vídeos falados (talking head, tutorial de IA, em português) a partir da fala. Acha as batidas que carregam a mensagem, sobe a "escada da ideia" (mostrar a coisa acontecendo, não pílula com palavra), escolhe o tipo de cena num catálogo de 115, cronometra cada peça na palavra e confere com um revisor. Opcional: renderiza cada gráfico com fundo transparente. Use quando pedirem para planejar ou criar os motions de um vídeo, ilustrar uma fala, dizer que motion vai em cada trecho, revisar se um motion está simplista ou fora de tempo, ou renderizar um gráfico em código.
 ---
 
-# Fala em Cena
+# Motion
 
 Transforma o que a pessoa fala num plano de motion graphics que **mostra a coisa**, e de preferência a coisa
 acontecendo. Foi feita para os vídeos do canal Paulo Labs e para os editores que trabalham neles.
