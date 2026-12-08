@@ -1,0 +1,12 @@
+{
+  "name": "fala-em-cena",
+  "owner": { "name": "99phx" },
+  "metadata": { "description": "Fala em Cena: motion graphics que mostram a coisa, a partir da fala do vídeo." },
+  "plugins": [
+    {
+      "name": "fala-em-cena",
+      "source": "./",
+      "description": "Skill fala-em-cena (planejar e criar motions pela fala) e o agente revisor-de-motion."
+    }
+  ]
+}

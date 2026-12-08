@@ -1,0 +1,14 @@
+{
+  "name": "fala-em-cena-estudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Estúdio de motion em código da skill fala-em-cena: prévia no navegador e render com fundo transparente.",
+  "type": "commonjs",
+  "scripts": {
+    "previa": "echo \"abra previa.html no Chrome\"",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}

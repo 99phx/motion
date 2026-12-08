@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prévia do estúdio</title>
+<style>
+  body { margin: 0; background: #1b1d22; color: #e8eaf0; font: 14px Inter, system-ui, sans-serif; }
+  #palco { display: block; width: min(96vw, 1280px); margin: 16px auto 8px; aspect-ratio: 16 / 9;
+    background: repeating-conic-gradient(#3a3d44 0 25%, #2c2f35 0 50%) 0 0 / 24px 24px; }
+  #barra { width: min(96vw, 1280px); margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+  #tempo { flex: 1; }
+  #quadro { min-width: 210px; text-align: right; font-variant-numeric: tabular-nums; }
+  button { background: #2c2f35; color: #e8eaf0; border: 1px solid #44474f; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  #ajuda { width: min(96vw, 1280px); margin: 6px auto; color: #8a8f99; font-size: 12px; }
+  body.render { background: transparent; }
+  body.render #barra, body.render #ajuda { display: none; }
+  body.render #palco { margin: 0; width: 1920px; height: 1080px; background: none; }
+</style>
+</head>
+<body>
+<canvas id="palco" width="1920" height="1080"></canvas>
+<div id="barra">
+  <button id="voltar" title="1 quadro para trás (←)">◀</button>
+  <button id="tocar" title="tocar e pausar (espaço)">tocar</button>
+  <button id="avancar" title="1 quadro para frente (→)">▶</button>
+  <input id="tempo" type="range" min="0" max="0" value="0" step="1">
+  <span id="quadro">quadro 0</span>
+</div>
+<div id="ajuda">← e → andam 1 quadro · Shift + seta anda 10 · espaço toca · troque a cena com ?cena=nome na barra de endereço</div>
+<script>window.CENAS = {};</script>
+<script src="estilo.js"></script>
+<script src="motion.js"></script>
+<script>
+  const FPS = 25, ESCALA = 1920 / 1280;
+  const params = new URLSearchParams(location.search), nome = params.get('cena') || 'exemplo-duas-vozes';
+  if (params.has('render')) document.body.classList.add('render');
+  const tela = document.getElementById('palco'), ctx = tela.getContext('2d');
+  const barraTempo = document.getElementById('tempo'), rotulo = document.getElementById('quadro');
+  let cena = null, opcoes = null, q = 0, tocando = false, inicio = 0;
+
+  // desenha o quadro do tempo t: limpa (fundo transparente) e chama a cena em coordenadas 1280 × 720
+  function desenhar(t) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, tela.width, tela.height);
+    ctx.setTransform(ESCALA, 0, 0, ESCALA, 0, 0);
+    cena.draw(ctx, t, opcoes);
+  }
+  const totalQuadros = () => Math.round(cena.dur * FPS);
+  function irPara(n) {
+    q = Math.max(0, Math.min(totalQuadros() - 1, n));
+    desenhar(q / FPS);
+    barraTempo.value = q;
+    rotulo.textContent = `quadro ${q} de ${totalQuadros() - 1} · ${(q / FPS).toFixed(2).replace('.', ',')} s`;
+  }
+  function tocar() {
+    tocando = !tocando; document.getElementById('tocar').textContent = tocando ? 'pausar' : 'tocar';
+    if (!tocando) return;
+    if (q >= totalQuadros() - 1) q = 0;
+    inicio = performance.now() - q * 1000 / FPS;
+    const passo = () => {
+      if (!tocando) return;
+      const n = Math.floor((performance.now() - inicio) * FPS / 1000);
+      if (n >= totalQuadros()) { irPara(totalQuadros() - 1); tocar(); return; }
+      irPara(n); requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }
+  document.getElementById('voltar').onclick = () => irPara(q - 1);
+  document.getElementById('avancar').onclick = () => irPara(q + 1);
+  document.getElementById('tocar').onclick = tocar;
+  barraTempo.oninput = () => irPara(parseInt(barraTempo.value, 10));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); irPara(q + (e.shiftKey ? 10 : 1)); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(q - (e.shiftKey ? 10 : 1)); }
+    else if (e.key === ' ') { e.preventDefault(); tocar(); }
+  });
+
+  // carrega a cena pedida e espera a fonte antes de desenhar
+  const s = document.createElement('script');
+  s.src = `cenas/${nome}.js`;
+  s.onload = async () => {
+    cena = CENAS[nome];
+    opcoes = Object.assign({}, cena.opcoes, JSON.parse(params.get('opcoes') || '{}'));
+    await Promise.all([document.fonts.load(`700 34px ${ESTILO.fonte}`), document.fonts.load(`500 20px ${ESTILO.fonte}`)]);
+    await document.fonts.ready;
+    barraTempo.max = totalQuadros() - 1;
+    irPara(0);
+    window.PRONTO = true;
+  };
+  s.onerror = () => { rotulo.textContent = `não achei cenas/${nome}.js`; };
+  document.body.appendChild(s);
+  window.desenhar = desenhar;
+</script>
+</body>
+</html>
